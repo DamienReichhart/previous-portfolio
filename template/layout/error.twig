@@ -1,0 +1,13 @@
+{% extends 'layout/base.twig' %}
+
+{% block content %}
+
+    <section class="section" id="blog">
+        <article class="post__container">
+            <h2 class="post__title">{% block errorCode %}{% endblock %}</h2>
+            <div class="post__content">{% block message %}{% endblock %}</div>
+        </article>
+        <a href="/" class="button">Retour à l'accueil</a>
+    </section>
+
+{% endblock %}

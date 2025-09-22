@@ -1,0 +1,13 @@
+{% extends 'post/add.twig' %}
+
+{% block formAction %}/post/edit/{{ post.id }}{% endblock %}
+
+{% block postTitle %}{{ post.title }}{% endblock %}
+
+{% block postTag %}{{ post.tag }}{% endblock %}
+
+{% block postSummary %}{{ post.summary }}{% endblock %}
+
+{% block postContent %}{{ post.content }}{% endblock %}
+
+{% block submitButtonContent %}Modifier le post{% endblock %}

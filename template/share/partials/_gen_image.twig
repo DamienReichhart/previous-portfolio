@@ -1,0 +1,9 @@
+<article class="post__container">
+    <h3 class="post__tag">Catégorie : {{ post.tag }}</h3>
+    <h2 class="post__title">{{ post.title }}</h2>
+    {% autoescape false %}
+    <div class="post__content">{{ post.content }}</div>
+    {% endautoescape %}
+    <div class="post__date">Posté le : {{  post.createAt|format_datetime(locale='fr_FR') }}</div>
+    <div class="post__author">Par : {{ post.authorName }}</div>
+</article>

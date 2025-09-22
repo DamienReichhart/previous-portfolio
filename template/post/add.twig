@@ -1,0 +1,50 @@
+{#
+@var Post post
+@var array errors
+#}
+
+{% extends 'layout/base.twig' %}
+
+{% block content %}
+    <br>
+    <section class="section" id="blog">
+
+        <div>
+            <form action="{% block formAction %}/post/add{% endblock %}" method="POST" class="post-form">
+                <div class="form-group">
+                    {% if errors['title'] %}
+                        <p class="error">{{ errors['title'] }}</p>
+                    {% endif %}
+                    <label for="title" class="form-label">Titre :</label>
+                    <input type="text" name="title" placeholder="Titre" value="{% block postTitle %}{% endblock %}" class="form-control">
+                </div>
+                <div class="form-group">
+                    {% if errors['tag'] %}
+                        <p class="error">{{ errors['tag'] }}</p>
+                    {% endif %}
+                    <label for="tag" class="form-label">Catégorie :</label>
+                    <input type="text" name="tag" placeholder="Catégorie" class="form-control" value="{% block postTag %}{% endblock %}">
+                </div>
+                <div class="form-group">
+                    {% if errors['summary'] %}
+                        <p class="error">{{ errors['summary'] }}</p>
+                    {% endif %}
+                    <label for="summary" class="form-label">Résumé :</label>
+                    <input type="text" name="summary" placeholder="Résumé" class="form-control text-content" value="{% block postSummary %}{% endblock %}">
+                </div>
+                <div class="form-group">
+                    {% if errors['content'] %}
+                        <p class="error">{{ errors['content'] }}</p>
+                    {% endif %}
+                    <label for="postContent" class="form-label">Contenu :</label>
+                    <textarea name="content" placeholder="Contenu" class="form-control textarea-content">{% block postContent %}{% endblock %}</textarea>
+                </div>
+                <button type="submit" class="button">{% block submitButtonContent %}Ajouter le post{% endblock %}</button>
+            </form>
+        </div>
+
+    </section>
+{% endblock %}
+
+
+

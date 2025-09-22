@@ -1,0 +1,26 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+    Damien REICHHART - File Manager
+{% endblock %}
+
+{% block content %}
+    <section class="section" id="blog">
+
+        <br>
+        <div>
+
+            <form method="POST" class="post-form" enctype="multipart/form-data" action="{% block formAction %}/filemanager/add{% endblock %}">
+
+                <div class="form-group">
+                    <label for="file" class="form-label">Fichier :</label>
+                    <input type="file" name="file">
+                </div>
+                <button type="submit" class="button">{% block submitButtonContent %}Ajouter le fichier{% endblock %}</button>
+
+            </form>
+
+        </div>
+
+    </section>
+{% endblock %}

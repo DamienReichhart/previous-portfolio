@@ -1,0 +1,98 @@
+TRIGGER -> supprimer les token de plus de 5 minutes
+
+
+CREATE TYPE UserRole AS ENUM ('SUPERADMIN', 'ADMIN', 'BANNED');
+
+CREATE TYPE ContainerState AS ENUM ('STARTED','STOPED','READY','ERROR','CREATION');
+
+
+CREATE TABLE Container(
+   idContainer INT AUTO_INCREMENT,
+   state ContainerState NOT NULL DEFAULT 'CREATION',
+   image VARCHAR(50) NOT NULL,
+   memory VARCHAR(50) NOT NULL DEFAULT '500m',
+   cpu VARCHAR(50) NOT NULL DEFAULT '1.0',
+   privileged BOOLEAN NOT NULL DEFAULT false,
+   readOnly BOOLEAN NOT NULL DEFAULT false,
+   entrypoint VARCHAR(50),
+   workingDirectory VARCHAR(50),
+   PRIMARY KEY(idContainer)
+);
+
+CREATE TABLE VolumeMapping(
+   idVolume INT AUTO_INCREMENT,
+   localPath VARCHAR(255) NOT NULL,
+   containerPath VARCHAR(255) NOT NULL,
+   idContainer INT NOT NULL,
+   PRIMARY KEY(idVolume),
+   FOREIGN KEY(idContainer) REFERENCES Container(idContainer)
+);
+
+CREATE TABLE EnvironmentVar (
+   idEnvironmentVar INT AUTO_INCREMENT,
+   envKey VARCHAR(255) NOT NULL,
+   content VARCHAR(255) NOT NULL,
+   idContainer INT NOT NULL,
+   PRIMARY KEY(envKey, idContainer),
+   FOREIGN KEY(idContainer) REFERENCES Container(idContainer)
+);
+
+CREATE TABLE PortMapping(
+   idPortMapping INT AUTO_INCREMENT,
+   localPort VARCHAR(6) NOT NULL,
+   containerPort VARCHAR(6) NOT NULL,
+   idContainer INT NOT NULL,
+   PRIMARY KEY(idPortMapping),
+   FOREIGN KEY(idContainer) REFERENCES Container(idContainer)
+);
+
+CREATE TABLE Admin(
+   idAdmin INT AUTO_INCREMENT,
+   username VARCHAR(50) NOT NULL,
+   password VARCHAR(255) NOT NULL,
+   role UserRole NOT NULL DEFAULT 'ADMIN',
+   PRIMARY KEY(idAdmin),
+   UNIQUE(username),
+   FOREIGN KEY(idAdmin_1) REFERENCES Admin(idAdmin)
+);
+
+CREATE TABLE AccessLog(
+   idAccessLog INT AUTO_INCREMENT,
+   url VARCHAR(255) NOT NULL,
+   sessionId VARCHAR(255) NOT NULL,
+   ip VARCHAR(50) NOT NULL,
+   agent TEXT NOT NULL,
+   idAdmin INT NOT NULL,
+   PRIMARY KEY(idAccessLog),
+   FOREIGN KEY(idAdmin) REFERENCES Admin(idAdmin)
+);
+
+CREATE TABLE CanModifyContainer(
+   idContainer INT,
+   idAdmin INT,
+   PRIMARY KEY(idContainer, idAdmin),
+   FOREIGN KEY(idContainer) REFERENCES Container(idContainer),
+   FOREIGN KEY(idAdmin) REFERENCES Admin(idAdmin)
+);
+
+CREATE TABLE SecondFactorAuthentification(
+    idAdmin INT,
+    token VARCHAR(25),
+    timeGenerated DATETIME,
+    FOREIGN KEY(idAdmin) REFERENCES Admin(idAdmin)
+);
+
+CREATE TABLE Dockerfile(
+    idDockerfile INT AUTO_INCREMENT,
+    name VARCHAR(255),
+    lastModif DATETIME,
+    path VARCHAR(255),
+    idAdmin INT,
+    PRIMARY KEY(idDockerfile),
+    FOREIGN KEY(idAdmin) REFERENCES Admin(idAdmin)
+);
+
+
+
+
+

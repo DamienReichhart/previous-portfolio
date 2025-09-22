@@ -1,0 +1,22 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+    Damien REICHHART - File Manager
+{% endblock %}
+
+{% block content %}
+    <section class="section bd-grid" id="files">
+        <div class="section-title">File Manager</div>
+        {% if files is not empty %}
+                <div class="files-container">
+                    {% for file in files %}
+                        {% include 'file-manager/partials/_show_file.twig' %}
+                    {% endfor %}
+                </div>
+        {% else %}
+            <h2 class="section-title">No files found.</h2>
+        {% endif %}
+        <br>
+        <a href="/filemanager/add" class="button center">Ajouter un fichier</a>
+    </section>
+{% endblock %}

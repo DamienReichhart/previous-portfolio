@@ -1,0 +1,15 @@
+<article class="post__container">
+    <h3 class="post__tag">Catégorie : {{ post.tag }}</h3>
+    {% if post.bannerUrl %}
+    <div class="work__img">
+        <img src="{{ post.bannerUrl }}" />
+    </div>
+    {% endif %}
+    <h2 class="post__title">{{ post.title }}</h2>
+    <div class="post__content">{{ post.summary }}</div>
+    <div class="post__date">Posté le : {{ post.createAt|format_datetime(locale='fr_FR') }}</div>
+    <div class="post__author">Auteur : <a href="/profile/show/{{ post.authorId }}">{{ post.authorName }}</a></div>
+    <div>
+        <a href="/post/show/{{ post.id }}" class="button">Voir l'article</a>
+    </div>
+</article>

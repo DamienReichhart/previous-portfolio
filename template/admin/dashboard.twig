@@ -1,0 +1,35 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+    REICHHART Damien - Dashboard
+{% endblock %}
+
+
+{% block content %}
+    <section class="profile section" id="blog">
+        <div class="profile__container">
+            <div class="columns is-multiline">
+                <div class="column is-12">
+                    <h2 class="title profile__name">Dashboard administrateur</h2>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Nombre de vue du site</h2>
+        <div class="views" id="views" class="bd-grid">
+            {{ views }}
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Les posts les plus vu du site</h2>
+
+        {% for post in topPosts %}
+            {% include 'post/partials/_show_min_post.twig' %}
+            <div class="post-views">Nombre de vue : {{ post.viewCount }}</div>
+        {% endfor %}
+
+    </section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'layout/base.twig' %}
+
+{%  block title %}
+    Blog de REICHHART Damien
+{% endblock %}
+
+{% block content %}
+
+    <section class="section">
+        <div class="section-header">
+            <h2 class="section-title">Création de projet</h2>
+        </div>
+
+        <div class="form">
+            <form action="{% block postAction %}/project/add{% endblock %}" method="POST">
+                <div class="form-group">
+                    <label for="name" class="form-label">Nom du projet</label>
+                    <input type="text" id="name" name="name" class="form-control" value="{% block projectName %}{% endblock %}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="imagePath" class="form-label">Chemin vers l'image</label>
+                    <input type="text" id="imagePath" name="imagePath" class="form-control" value="{% block projectImagePath %}{% endblock %}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="projectLink" class="form-label">Lien vers le projet</label>
+                    <input type="text" id="projectLink" name="projectLink" class="form-control" value="{% block projectLink %}{% endblock %}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="comment" class="form-label">Description</label>
+                    <textarea id="comment" name="comment" class="form-control textarea-content" required>{% block projectComment %}{% endblock %}</textarea>
+                </div>
+
+                <button type="submit" class="button">Submit</button>
+            </form>
+        </div>
+    </section>
+
+{% endblock %}

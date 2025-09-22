@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/boxicons/2.1.0/dist/boxicons.min.js"></script>
+    <script src="/assets/js/theme.js"></script>
+    <script src="/assets/js/viewCount.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <meta name="description" content="Bienvenue sur le site de Damien REICHHART, étudiant passionné de développement informatique. Découvrez ses compétences en DevOps, son expérience en développement d'applications et en développement web.">
+    <title>REICHHART Damien</title>
+</head>
+<body>
+<!--===== HEADER =====-->
+<header class="l-header">
+    <nav class="nav bd-grid">
+        <div>
+            <a href="/portfolio" class="nav__logo">{% block title %}REICHHART Damien {% endblock %}</a>
+        </div>
+
+        <div class="nav__menu" id="nav-menu">
+            <ul class="nav__list">
+                <li class="nav__item"><a href="/portfolio#home" class="nav__link active-link">Home</a></li>
+                <li class="nav__item"><a href="/portfolio#about" class="nav__link">A propos</a></li>
+                <li class="nav__item"><a href="./portfolio#skills" class="nav__link">Compétences</a></li>
+                <li class="nav__item"><a href="/portfolio#work" class="nav__link">Projets</a></li>
+                <li class="nav__item"><a href="/portfolio#experience" class="nav__link">Experience</a></li>
+                <li class="nav__item"><a href="/blog" class="nav__link">Blog</a></li>
+                {% if userLogged %}
+                <a href="/profile/show/{{ userLogged.id }}">
+                    <img src="/assets/img/pp.svg" class="nav__image" alt="avatar">
+                </a>
+                {% else %}
+                    <li class="nav__item"><a href="/user/login" class="nav__link">Login</a></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div class="nav__toggle" id="nav-toggle">
+            <i class='bx bx-menu'></i>
+        </div>
+    </nav>
+</header>
+
+<main class="l-main">
+
+
+    {% block content %}
+
+    {% endblock %}
+
+
+</main>
+
+<!--===== FOOTER =====-->
+<footer class="footer">
+    <p class="footer__title">REICHHART Damien</p>
+    <div class="footer__social">
+        <a href="https://github.com/Damien-Reic"><i class="fa-brands fa-github"></i></a>
+        <a href="https://gitlab.com/Damien-Reic"><i class="fa-brands fa-gitlab"></i></a>
+        <a href="https://www.linkedin.com/in/damien-reichhart-582229244/"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+    <p class="footer__copy">&#169; REICHHART Damien. All rights reserved</p>
+    <p class="footer__copy"><a href="/contact">Me contacter</a></p>
+    <p class="footer__copy"><a href="/mentions-legales">Mentions légales</a></p>
+</footer>
+
+
+<script src="/assets/js/main.js"></script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</body>
+</html>

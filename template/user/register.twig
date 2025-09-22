@@ -1,0 +1,65 @@
+{#
+@var Post post
+@var array errors
+#}
+
+{% extends 'layout/base.twig' %}
+
+{% block content %}
+    <br>
+    <section class="section center" id="blog">
+        <div class="bd-grid">
+            <h2>Register</h2>
+            <div>
+                {% if errors is not empty %}
+                    <div class="error">
+                        {% if errors.__global_error_msg__ %}
+                            {{ errors.__global_error_msg__ }}
+                        {% else %}
+                            Veuillez corriger les erreurs.
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <form method="POST" class="form">
+                    <div class="form-group{% if errors.pseudo %} error{% endif %}">
+                        <label for="pseudo" class="form-label">Pseudo :</label>
+                        <input name="pseudo" id="pseudo" class="form-control" value="{{ user.pseudo|escape }}" />
+                        {% if errors.pseudo %}
+                            <div class="error">{{ errors.pseudo }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group mandatory{% if errors.email %} error{% endif %}">
+                        <label for="email" class="form-label">Email :</label>
+                        <input name="email" id="email" class="form-control" value="{{ user.email|escape }}" />
+                        {% if errors.email %}
+                            <div class="error">{{ errors.email }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group mandatory{% if errors.password %} error{% endif %}">
+                        <label for="password" class="form-label">Mot de passe :</label>
+                        <input type="password" name="password" id="password" class="form-control" value="{{ user.password|escape }}" />
+                        {% if errors.password %}
+                            <div class="error">{{ errors.password }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="form-group{% if errors.password_confirm %} error{% endif %}">
+                        <label for="password_confirm" class="form-label">Mot de passe (confirmation) :</label>
+                        <input type="password" name="password_confirm" id="password_confirm" class="form-control" value="" />
+                        {% if errors.password_confirm %}
+                            <div class="error">{{ errors.password_confirm }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        {% block submitbutton %}
+                            <input type="submit" name="addUser" value="Register" class="button">
+                        {% endblock %}
+                    </div>
+                </form>
+            </div>
+            <div class="col-1 col-md-12"></div>
+        </div>
+    </section>
+{% endblock %}
+

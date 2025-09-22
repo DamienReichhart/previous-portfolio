@@ -1,0 +1,26 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+    REICHHART Damien - Recherche : {{ research }}
+{% endblock %}
+
+{% block content %}
+
+<section id="blog" class="section">
+
+    <h2 class="section-title">Résultat de la recherche pour : "{{ research }}"</h2>
+    <a href="/blog" class="button">Retour à la liste des articles</a>
+
+    {% for post in posts %}
+        {% include 'post/partials/_show_min_post.twig' %}
+    {% endfor %}
+
+    {% if post|length < 1 %}
+    <div class="post__container">
+        <h2 class="post__title">Aucun résultat trouvé pour la recherche "{{ research }}"</h2>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

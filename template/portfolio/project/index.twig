@@ -1,0 +1,35 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+
+    REICHHART Damien - {{ project.name }}
+
+{% endblock %}
+
+{% block content %}
+    <!--===== ABOUT =====-->
+    <section class="about section " id="about">
+        <h2 class="section-title">{{ project.name }}</h2>
+
+        <div class="about__container bd-grid">
+            <div class="about__img">
+                <img src="{{ project.imagePath }}" alt="about">
+            </div>
+
+            <div>
+                <a href="{{ project.projectLink }}" class="about__button" target="_blank">Découvrir le projet</a>
+                <p class="about__text">
+
+                    {{ project.comment }}
+
+                </p>
+                {% if userLogged %}
+                <br>
+                <a class="button" href="/project/edit/{{ project.id }}">Modifier le projet</a>
+                <br><br>
+                <a class="button" href="/project/delete/{{ project.id }}">Supprmier le projet</a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

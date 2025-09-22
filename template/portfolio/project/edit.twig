@@ -1,0 +1,16 @@
+{% extends 'portfolio/project/add.twig' %}
+
+
+{% block postAction %}/project/edit/{{ project.id }}{% endblock %}
+
+
+{% block projectName %}{{ project.name }}{% endblock %}
+
+
+{% block projectImagePath %}{{ project.imagePath }}{% endblock %}
+
+
+{% block projectLink %}{{ project.projectLink }}{% endblock %}
+
+
+{% block projectComment %}{{ project.comment }}{% endblock %}

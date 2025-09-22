@@ -1,0 +1,25 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}
+    Blog de REICHHART Damien
+{% endblock %}
+
+{% block content %}
+
+<section class="profile section">
+    <div class="profile__container">
+        <img src="/assets/img/pp.svg" class="profile__img" alt="User Profile Picture">
+        <h3 class="profile__name">{{ user.name }}</h3>
+    </div>
+</section>
+
+<section class="section">
+    <h2 class="section-title">Les posts récent de cet utilisateur</h2>
+    <div id="posts" class="bd-grid">
+        {% for post in posts %}
+            {% include 'post/partials/_show_min_post.twig' %}
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

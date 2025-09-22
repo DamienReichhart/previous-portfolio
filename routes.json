@@ -1,0 +1,225 @@
+{
+  "GET" : {
+    "#^/test/([0-9]+)/([0-9]+)$#": {
+      "controller": "testController",
+      "action": "test"
+    },
+    "#^/$#": {
+      "controller": "portfolioController",
+      "action": "index"
+    },
+    "#^/portfolio$#": {
+      "controller": "portfolioController",
+      "action": "index"
+    },
+    "#^/contact$#": {
+      "controller": "contactController",
+      "action": "index"
+    },
+    "#^/experiences/add$#": {
+      "controller": "experienceProController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/experiences/edit/([0-9]+)$#": {
+      "controller": "experienceProController",
+      "action": "edit",
+      "securityLevel": 5
+    },
+    "#^/experiences/delete/([0-9]+)$#": {
+      "controller": "experienceProController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/filemanager$#": {
+      "controller": "fileManagerController",
+      "action": "index"
+    },
+    "#^/filemanager/add$#": {
+      "controller": "fileManagerController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/filemanager/edit/([0-9]+)$#": {
+      "controller": "fileManagerController",
+      "action": "edit",
+      "securityLevel": 5
+    },
+    "#^/filemanager/delete/([0-9]+)$#": {
+      "controller": "fileManagerController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/hello$#": {
+      "controller": "helloController",
+      "action": "index"
+    },
+    "#^/mentions-legales$#": {
+      "controller": "mentionsLegalesController",
+      "action": "index"
+    },
+    "#^/blog$#": {
+      "controller": "blogController",
+      "action": "index"
+    },
+    "#^/blog/show/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "show"
+    },
+    "#^/blog/add$#": {
+      "controller": "postController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/blog/delete/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/post/show/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "show"
+    },
+    "#^/post/add$#": {
+      "controller": "postController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/post/delete/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/profile/([0-9]+)$#": {
+      "controller": "profileController",
+      "action": "show"
+    },
+    "#^/profile/show/([0-9]+)$#": {
+      "controller": "profileController",
+      "action": "show"
+    },
+    "#^/project/([a-zA-Z]+)$#": {
+      "controller": "projectController",
+      "action": "show"
+    },
+    "#^/project/add$#": {
+      "controller": "projectController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/project/edit/([0-9]+)$#": {
+      "controller": "projectController",
+      "action": "edit",
+      "securityLevel": 5
+    },
+    "#^/project/delete/([0-9]+)$#": {
+      "controller": "projectController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/share/show/([0-9]+)$#": {
+      "controller": "shareController",
+      "action": "show"
+    },
+    "#^/user/login$#": {
+      "controller": "userController",
+      "action": "login"
+    },
+    "#^/login$#": {
+      "controller": "userController",
+      "action": "login"
+    },
+    "#^/user/logout#": {
+      "controller": "userController",
+      "action": "logout"
+    },
+    "#^/logout#": {
+      "controller": "userController",
+      "action": "logout"
+    }
+  },
+  "POST" : {
+    "#^/experiences/add$#" : {
+      "controller" : "experienceProController",
+      "action" : "add",
+      "securityLevel": 5
+    },
+    "#^/experiences/edit/([0-9]+)$#" : {
+      "controller" : "experienceProController",
+      "action" : "edit",
+      "securityLevel": 5
+    },
+    "#^/experiences/delete/([0-9]+)$#" : {
+      "controller" : "experienceProController",
+      "action" : "delete",
+      "securityLevel": 5
+    },
+    "#^/filemanager/add$#": {
+      "controller": "fileManagerController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/filemanager/edit/([0-9]+)$#": {
+      "controller": "fileManagerController",
+      "action": "edit",
+      "securityLevel": 5
+    },
+    "#^/filemanager/delete/([0-9]+)$#": {
+      "controller": "fileManagerController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/blog/add$#": {
+      "controller": "postController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/blog/delete/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/post/add$#": {
+      "controller": "postController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/post/delete/([0-9]+)$#": {
+      "controller": "postController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/project/add$#": {
+      "controller": "projectController",
+      "action": "add",
+      "securityLevel": 5
+    },
+    "#^/project/edit/([0-9]+)$#": {
+      "controller": "projectController",
+      "action": "edit",
+      "securityLevel": 5
+    },
+    "#^/project/delete/([0-9]+)$#": {
+      "controller": "projectController",
+      "action": "delete",
+      "securityLevel": 5
+    },
+    "#^/user/login$#": {
+      "controller": "userController",
+      "action": "login"
+    },
+    "#^/user/logout#": {
+      "controller": "userController",
+      "action": "logout"
+    },
+    "#^/search$#": {
+      "controller": "searchController",
+      "action": "index"
+    },
+    "#^/login$#": {
+      "controller": "userController",
+      "action": "login"
+    }
+  }
+}
+

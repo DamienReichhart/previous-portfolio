@@ -1,0 +1,14 @@
+<a href="{{ file.link }}" target="_blank">
+    <div class="file">
+        <div class="file__name">{{ file.name }}</div>
+        <div class="file__details">
+            <div class="file__type">Type : {{ file.type }}</div>
+            <div class="file__size">Taille du fichier : {{ file.size // 1024 }} Kb</div>
+            <div class="file__createdAt">Date d'ajout : {{ file.lastChange|format_datetime(locale='fr_FR') }}</div>
+        </div>
+        {% if userLogged %}
+            <a class="button" href="/filemanager/edit/{{ file.id }}">Modifier le fichier</a>
+            <a class="button" href="/filemanager/delete/{{ file.id }}">Supprimer le fichier</a>
+        {% endif %}
+    </div>
+</a>
